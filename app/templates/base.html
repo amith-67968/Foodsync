@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{% block title %}FoodSync{% endblock %} · FoodSync</title><link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"><script defer src="{{ url_for('static', filename='js/app.js') }}"></script></head>
+<body>
+<header class="topbar"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">F</span> FoodSync</a><button class="nav-toggle" aria-label="Toggle navigation">☰</button><nav>
+<a href="{{ url_for('about') }}">About</a>
+{% if current_user.is_authenticated %}
+{% if current_user.role == 'donor' %}<a href="{{ url_for('donor.dashboard') }}">Dashboard</a><a href="{{ url_for('donor.donations') }}">My donations</a><a href="{{ url_for('donor.incoming_requests') }}">Requests</a>{% elif current_user.role == 'ngo' %}<a href="{{ url_for('ngo.dashboard') }}">Dashboard</a><a href="{{ url_for('ngo.browse') }}">Browse food</a><a href="{{ url_for('ngo.my_requests') }}">My requests</a>{% else %}<a href="{{ url_for('admin.dashboard') }}">Admin dashboard</a><a href="{{ url_for('admin.users') }}">Users</a><a href="{{ url_for('admin.donations') }}">Donations</a><a href="{{ url_for('admin.requests') }}">Requests</a>{% endif %}<a class="nav-cta" href="{{ url_for('auth.logout') }}">Sign out</a>
+{% else %}<a href="{{ url_for('auth.login') }}">Sign in</a><a class="nav-cta" href="{{ url_for('auth.register', role='donor') }}">Get started</a>{% endif %}
+</nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<section class="flash-wrap">{% for category, message in messages %}<div class="flash {{ category }}">{{ message }}<button class="dismiss" aria-label="Dismiss">×</button></div>{% endfor %}</section>{% endif %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer><div class="footer-inner"><a class="brand" href="{{ url_for('index') }}"><span class="brand-mark">F</span> FoodSync</a><p>Good food deserves a good destination.</p><small>Food safety note: FoodSync coordinates donations and pickups. It does not inspect or certify food quality. Donors and recipient organizations must follow applicable food safety practices.</small></div></footer>
+</body></html>
