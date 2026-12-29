@@ -79,7 +79,7 @@ They cover donor listing, NGO request, donor approval, NGO collection, admin mon
 
 ## Deploy on Render
 
-The integrated Flask app is exposed as `app` from the root `run.py` module. Templates remain in `app/templates` and static files in `app/static`.
+The integrated Flask app is exposed as `app` from the root `run.py` module. Templates remain in `app/templates` and static files in `app/static`. Render must build from the repository root (not the nested `app/` directory); the Blueprint sets `rootDir: .` and its build command checks imports from that location.
 
 The repository includes `render.yaml`. For a manual Render Web Service, use:
 
